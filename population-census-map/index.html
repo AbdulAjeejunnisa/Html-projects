@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive World Population Census Map</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Census Explorer</p>
+          <h1>World Population Map</h1>
+        </div>
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search country" aria-label="Search country" />
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">◐</button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <section class="map-panel" aria-label="Interactive population map">
+          <svg id="worldMap" viewBox="0 0 1000 520" role="img" aria-label="Real world census map">
+            <rect class="ocean" width="1000" height="520" rx="8"></rect>
+          </svg>
+          <div class="legend"><span></span> Lower population <strong></strong> Higher population</div>
+        </section>
+
+        <aside class="details">
+          <p class="eyebrow">Selected</p>
+          <h2 id="countryName">Choose a country</h2>
+          <dl>
+            <div><dt>Population</dt><dd id="populationValue">-</dd></div>
+            <div><dt>Region</dt><dd id="regionValue">-</dd></div>
+            <div><dt>Median Age</dt><dd id="ageValue">-</dd></div>
+            <div><dt>Urban Share</dt><dd id="urbanValue">-</dd></div>
+          </dl>
+          <canvas id="comparisonChart" height="210" aria-label="Population comparison chart"></canvas>
+          <p id="status" class="status" role="status" aria-live="polite">Select a country or use search.</p>
+        </aside>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

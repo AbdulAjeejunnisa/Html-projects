@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Arcade</p>
+          <h1>Snake Game</h1>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">◐</button>
+      </header>
+
+      <section class="game-layout">
+        <aside class="panel">
+          <div class="stats">
+            <div><span>Score</span><strong id="score">0</strong></div>
+            <div><span>Best</span><strong id="best">0</strong></div>
+            <div><span>Level</span><strong id="level">1</strong></div>
+          </div>
+          <label>
+            Speed
+            <select id="speed">
+              <option value="150">Casual</option>
+              <option value="110" selected>Normal</option>
+              <option value="80">Fast</option>
+            </select>
+          </label>
+          <div class="buttons">
+            <button id="startBtn" class="primary" type="button">Start</button>
+            <button id="pauseBtn" type="button">Pause</button>
+            <button id="restartBtn" type="button">Restart</button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite">Press Start or Space.</p>
+        </aside>
+        <section class="board-wrap">
+          <canvas id="game" width="560" height="560" aria-label="Snake game board"></canvas>
+          <div class="mobile-controls" aria-label="Touch controls">
+            <button data-dir="up" aria-label="Move up">↑</button>
+            <button data-dir="left" aria-label="Move left">←</button>
+            <button data-dir="down" aria-label="Move down">↓</button>
+            <button data-dir="right" aria-label="Move right">→</button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
